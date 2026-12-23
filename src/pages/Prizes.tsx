@@ -1,6 +1,8 @@
 import { Layout } from '@/components/layout/Layout';
-import { Trophy, Award, Users, Star, Heart, UserRound, GraduationCap } from 'lucide-react';
+import { Trophy, Award, Users, Star, Heart, UserRound, GraduationCap, FileText } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import logoPeugeotAsset from '@/assets/partners/peugeot.png.asset.json';
+import logoNeubauerAsset from '@/assets/partners/neubauer.png.asset.json';
 
 export default function Prizes() {
   const prizes = [
@@ -26,6 +28,15 @@ export default function Prizes() {
       sponsor: 'MARKET OFFICE',
       logo: '/images/sponsors/market-office.png',
       icon: Star,
+      featured: false,
+    },
+    {
+      name: 'Prix Peugeot du Meilleur Scénario',
+      amount: '1 000 €',
+      sponsor: 'PEUGEOT × NEUBAUER',
+      logo: logoPeugeotAsset.url,
+      secondaryLogo: logoNeubauerAsset.url,
+      icon: FileText,
       featured: false,
     },
     {
@@ -122,12 +133,19 @@ export default function Prizes() {
                     </div>
                     <div className="text-right flex flex-col items-end gap-1">
                       <p className="text-xs text-muted-foreground">Offert par</p>
-                      <div className="h-10 flex items-center">
+                      <div className={`min-h-10 flex items-center justify-end gap-3 ${'secondaryLogo' in prize ? 'bg-primary px-3 py-1' : ''}`}>
                         <img
                           src={prize.logo}
-                          alt={prize.sponsor}
-                          className="max-h-10 max-w-[120px] object-contain"
+                          alt={'secondaryLogo' in prize ? 'Peugeot' : prize.sponsor}
+                          className={`max-h-10 object-contain ${'secondaryLogo' in prize ? 'max-w-[70px]' : 'max-w-[120px]'}`}
                         />
+                        {'secondaryLogo' in prize && (
+                          <img
+                            src={prize.secondaryLogo}
+                            alt="Neubauer"
+                            className="max-h-8 max-w-[90px] object-contain"
+                          />
+                        )}
                       </div>
                     </div>
                   </div>

@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/lib/i18n';
 import { Countdown } from './Countdown';
 
-// Ceremony date: June 6, 2026 at 14:00
-const NEXT_FESTIVAL_DATE = new Date('2026-06-06T14:00:00');
+// Opening of the 2027 call for films: January 1, 2027 at midnight
+const NEXT_CALL_FOR_FILMS_DATE = new Date('2027-01-01T00:00:00');
 export function HeroSection() {
   const {
     t
@@ -43,7 +43,7 @@ export function HeroSection() {
 
           {/* Countdown - Raw style */}
           <div className="mb-10 md:mb-16">
-            <Countdown targetDate={NEXT_FESTIVAL_DATE} />
+            <Countdown targetDate={NEXT_CALL_FOR_FILMS_DATE} />
           </div>
 
           {/* CTAs - Brutalist buttons */}

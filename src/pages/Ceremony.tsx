@@ -38,7 +38,7 @@ export default function Ceremony() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-2xl font-black text-foreground uppercase">
-                    Samedi 6 Juin 2026
+                    Samedi 5 Juin 2027
                   </p>
                   <p className="text-muted-foreground flex items-center gap-2 mt-2">
                     <Clock className="h-4 w-4" />
