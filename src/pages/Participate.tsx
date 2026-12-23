@@ -4,9 +4,10 @@ import { Calendar, FileText, HelpCircle, ExternalLink, CheckCircle } from 'lucid
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import poster2027 from '@/assets/editions/2027/affiche-2027.jpg.asset.json';
 
 export default function Participate() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
 
   const keyDates = [
     { date: '1er janvier 2027', eventKey: 'participate.date.open' },
@@ -54,6 +55,11 @@ export default function Participate() {
               {t('participate.cta')}
             </a>
           </Button>
+          <img
+            src={poster2027.url}
+            alt={language === 'fr' ? 'Affiche PTITCLAP 2027 — 18e édition, appel à films du 1er janvier au 31 mars 2027' : 'PTITCLAP 2027 poster — 18th edition, call for films January 1 to March 31, 2027'}
+            className="w-full max-w-md mx-auto mt-12 h-auto border-4 border-accent shadow-brutal"
+          />
         </div>
       </section>
 
