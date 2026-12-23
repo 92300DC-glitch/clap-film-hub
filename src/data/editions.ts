@@ -1,6 +1,12 @@
 // Edition data - will eventually come from the database
 // For now, static data scraped from ptitclap.com
 
+import rolandPerezPhoto from '@/assets/editions/2026/jury/roland-perez.jpg.asset.json';
+import julieDebazacPhoto from '@/assets/editions/2026/jury/julie-debazac.jpg.asset.json';
+import jeromeBenadinerPhoto from '@/assets/editions/2026/jury/jerome-benadiner.png.asset.json';
+import deborahLukumuenaPhoto from '@/assets/editions/2026/jury/deborah-lukumuena.jpg.asset.json';
+import caroleRichertPhoto from '@/assets/editions/2026/jury/carole-richert.jpg.asset.json';
+
 export type JuryMember = {
   name: string;
   role: 'Président(e)' | 'Membre';
@@ -1652,6 +1658,82 @@ export const editionsData: Record<string, EditionData> = {
       { rank: 48, film: 'Poma Maura', director: 'Sara M. Domenech' },
       { rank: 49, film: 'The Blessing from the Ashes', director: 'Simon Farragut' },
       { rank: 50, film: 'Folie sonore', director: 'Camille Michel' },
+    ],
+  },
+  '2026': {
+    year: 2026,
+    number: 17,
+    jury: [
+      { name: 'Roland Perez', role: 'Président(e)', photo: rolandPerezPhoto.url, description: 'Auteur, scénariste' },
+      { name: 'Julie Debazac', role: 'Membre', photo: julieDebazacPhoto.url, description: 'Comédienne' },
+      { name: 'Jérôme Benadiner', role: 'Membre', photo: jeromeBenadinerPhoto.url, description: 'Producteur chez After Hours Production' },
+      { name: 'Déborah Lukumuena', role: 'Membre', photo: deborahLukumuenaPhoto.url, description: 'Comédienne, réalisatrice' },
+      { name: 'Carole Richert', role: 'Membre', photo: caroleRichertPhoto.url, description: 'Comédienne' },
+    ],
+    palmares: [
+      { prize: 'Grand Prix du Jury', film: 'Fort comme un lion', director: 'Nathan Villanneau', highlight: true },
+      { prize: 'Deuxième Prix du Jury', film: 'Mon Jules à moi', director: 'Alice Le François', highlight: true },
+      { prize: 'Troisième Prix du Jury', film: 'Crotte de lapin', director: 'Roméo Abolin', highlight: true },
+      { prize: 'Prix du Public', film: 'Crotte de lapin', director: 'Roméo Abolin', highlight: true },
+      { prize: "Prix d’interprétation féminine", film: 'L’Appel', director: 'Marine Gramond', highlight: true },
+      { prize: "Prix d’interprétation masculine", film: 'Le Rendez-vous', director: 'Antoine Pelletier', highlight: true },
+      { prize: 'Prix des Seniors', film: 'Génération Plastique', director: 'Laura Domenge', highlight: true },
+      { prize: 'Prix des Lycéens', film: 'Pentest', director: 'Benjamin Chevalier et Tristan Lhomme', highlight: true },
+      { prize: 'Prix des Collégiens', film: 'Adieu Belleville', director: 'Adam Hegazy', highlight: true },
+      { prize: 'Prix des Enfants', film: 'Amen', director: 'Orphée Coutier, Bettina Demarty, Kimie Maingonnat, Laurène Perego, Louise Poulain et Avril Zundel', highlight: true },
+    ],
+    gallery: [],
+    ranking: [
+      { rank: 1, film: 'Fort comme un lion', director: 'Nathan Villanneau' },
+      { rank: 2, film: 'Mon Jules à moi', director: 'Alice Le François' },
+      { rank: 3, film: 'Crotte de Lapin', director: 'Roméo Abolin' },
+      { rank: 4, film: 'Le rendez-vous', director: 'Salomé du Chatenet' },
+      { rank: 5, film: "L'appel", director: 'Maroussia Bleitrach' },
+      { rank: 6, film: 'Une bonne idée', director: 'Gabriel Guérin' },
+      { rank: 7, film: 'Dommage petit pirate', director: 'Nicolas Sos' },
+      { rank: 8, film: 'Vert de peur', director: 'Andoni Betbeder et Baptiste Jung' },
+      { rank: 9, film: 'Les Shoshos', director: 'Faustine Vial' },
+      { rank: 10, film: 'Memento mori', director: 'Yanis Soul' },
+      { rank: 11, film: 'Le poids du vide', director: 'Tifenn Giraudeau' },
+      { rank: 12, film: 'Figé', director: 'Maxime Gervy' },
+      { rank: 13, film: 'Pas comme ça', director: 'Lycée Jean Jaurès à Montreuil' },
+      { rank: 14, film: 'Aimer sans guérir', director: 'Jennifer Guesdes Fonseca et Luca Lamolie' },
+      { rank: 15, film: 'Silence !', director: 'Léon Feroleto' },
+      { rank: 16, film: 'Artefact', director: 'Lou Cottu' },
+      { rank: 17, film: "Plus grand que l'univers", director: 'Mary Eyraud' },
+      { rank: 18, film: 'Sous tes yeux', director: 'Jocelyn Ramirez' },
+      { rank: 19, film: 'Bien à vous Monsieur Bouvreuil', director: 'Corentin Lesné' },
+      { rank: 20, film: 'Entre les bêtes', director: 'Luchino Paparella' },
+      { rank: 21, film: 'Abattée', director: 'Benjamin Breavoine' },
+      { rank: 22, film: 'Ostinato', director: 'Luma Halbronn' },
+      { rank: 23, film: 'La Prisonnière', director: 'Louis Plane' },
+      { rank: 24, film: 'Violette', director: 'Noé Bregnard' },
+      { rank: 25, film: 'El idioma los infieles', director: 'Javi Esparrago' },
+      { rank: 26, film: 'Paper Plane', director: 'Erik Semashkin' },
+      { rank: 27, film: 'Ne soit pas désolée', director: 'Pauline Auzet' },
+      { rank: 28, film: 'Palpitations', director: 'Dylan Guillaume' },
+      { rank: 29, film: 'Wyznanie', director: 'Léo Holderbaum' },
+      { rank: 30, film: '15/20', director: 'Maël Bilal' },
+      { rank: 31, film: 'Bodies', director: 'Nicola Florin et Emile Devetter' },
+      { rank: 32, film: 'Tout ira mieux', director: 'Hugo Desouches' },
+      { rank: 33, film: 'Dahlia', director: 'Alicia Abloos, Laly Bosdeveix et Celia Souralaysak' },
+      { rank: 34, film: 'Derrière les Arbres', director: 'Ethan Moineau' },
+      { rank: 35, film: 'Un petit bout de soi', director: 'Estrella Pouzoulet' },
+      { rank: 36, film: 'Reprise', director: 'Mallorie Lavalley' },
+      { rank: 37, film: 'Merci de bien vouloir patienter', director: 'Alexis Rauber' },
+      { rank: 38, film: 'Consolation', director: 'Sarah Blesteau-Reuzé' },
+      { rank: 39, film: 'Vivement 2 sans 3', director: 'Charlotte Dufour et Winston Paul Peter' },
+      { rank: 40, film: 'Sapiens', director: 'Sarah Prudhomme' },
+      { rank: 41, film: 'Mater Mea', director: 'Ines Rivera Bolonio' },
+      { rank: 42, film: 'Triathlon en bouteille', director: 'Astrid Sentis' },
+      { rank: 43, film: 'La petite voix', director: 'Lycée Jules Uhry de Creil' },
+      { rank: 44, film: "L'audition d'Oscar", director: 'Henri Ballester--Colonna' },
+      { rank: 45, film: 'Le ciel et les étoiles', director: 'Clémence de Angelis' },
+      { rank: 46, film: 'Biche', director: 'Yoann Hebert' },
+      { rank: 47, film: 'TN sensible', director: 'Juliette Moncuit' },
+      { rank: 48, film: 'Erinya', director: 'Cloé Xatart' },
+      { rank: 49, film: 'La recette', director: 'Alexandre Rabouin' },
+      { rank: 50, film: 'Fragments', director: 'Gabriel Guérin Récapé' },
     ],
   },
 };

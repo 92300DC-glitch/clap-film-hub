@@ -21,6 +21,7 @@ import poster2024 from '@/assets/archives/2024.jpg';
 import poster2025 from '@/assets/archives/2025.png';
 
 const editions = [
+  { year: 2026, number: 17, posterUrl: null },
   { year: 2025, number: 16, posterUrl: poster2025 },
   { year: 2024, number: 15, posterUrl: poster2024 },
   { year: 2023, number: 14, posterUrl: poster2023 },
@@ -65,13 +66,19 @@ export default function Archives() {
                 to={`/archives/${edition.year}`}
                 className="group relative rounded-xl overflow-hidden bg-card shadow-md hover:shadow-lg transition-all duration-300"
               >
-                <div className="aspect-[2/3] overflow-hidden">
-                  <img
-                    src={edition.posterUrl}
-                    alt={`Édition ${edition.year}`}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
+                <div className="aspect-[2/3] overflow-hidden bg-primary">
+                  {edition.posterUrl ? (
+                    <img
+                      src={edition.posterUrl}
+                      alt={`Édition ${edition.year}`}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center px-6" aria-hidden="true">
+                      <span className="text-7xl font-black tracking-tight text-accent">{edition.year}</span>
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 </div>
 
