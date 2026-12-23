@@ -1,33 +1,33 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/lib/i18n';
 import { Countdown } from './Countdown';
+import poster2027 from '@/assets/editions/2027/affiche-2027.jpg.asset.json';
 
 // Opening of the 2027 call for films: January 1, 2027 at midnight
 const NEXT_CALL_FOR_FILMS_DATE = new Date('2027-01-01T00:00:00');
 export function HeroSection() {
   const {
-    t
+    t, language
   } = useTranslation();
-  return <section className="relative min-h-screen flex items-end overflow-hidden bg-[hsl(220,80%,8%)]">
-    {/* Video Background - Full coverage with brutalist overlay */}
+  const isFrench = language === 'fr';
+  return <section className="relative min-h-screen flex items-end overflow-hidden bg-primary">
+    {/* Current edition poster background */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Background image */}
-        <img src="/images/hero-bg.jpg" alt="Festival Ptit Clap" className="absolute inset-0 w-full h-full object-cover" />
+        <img src={poster2027.url} alt={isFrench ? 'Affiche PTITCLAP 2027 — 18e édition' : 'PTITCLAP 2027 poster — 18th edition'} className="absolute inset-0 w-full h-full object-cover object-[60%_25%] lg:object-contain lg:object-right" fetchPriority="high" />
         {/* Gradient overlays for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(220,80%,8%)] via-[hsl(220,80%,8%,0.7)] to-transparent z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(220,80%,8%)] via-[hsl(220,80%,8%,0.3)] to-[hsl(220,80%,8%,0.5)] z-10" />
-        {/* Brutalist color overlay */}
-        <div className="absolute inset-0 z-20 mix-blend-multiply bg-[hsl(220,70%,20%,0.5)]" />
-        {/* Grain texture effect */}
-        <div className="absolute inset-0 z-20 opacity-30 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNhKSIvPjwvc3ZnPg==')]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-primary/10 lg:via-primary/60 lg:to-transparent z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent z-10" />
       </div>
 
 
       {/* Main Content - Brutalist Layout */}
-      <div className="container mx-auto px-6 md:px-12 lg:px-16 pt-6 md:pt-8 pb-12 md:pb-20 relative z-20">
-        <div className="max-w-[90vw] md:max-w-none">
+      <div className="container mx-auto px-6 md:px-12 lg:px-16 pt-20 md:pt-24 pb-12 md:pb-16 relative z-20">
+        <div className="max-w-[90vw] lg:max-w-[60%]">
+          <p className="text-accent font-bold uppercase tracking-widest mb-6">
+            {isFrench ? '18e édition · 2027' : '18th edition · 2027'}
+          </p>
           {/* Massive Title - Breaking the grid */}
           <div className="relative mb-6 md:mb-8">
             <h1 className="text-[15vw] md:text-[12vw] lg:text-[10vw] font-black text-primary-foreground leading-[0.85] tracking-tighter uppercase">
@@ -37,12 +37,20 @@ export function HeroSection() {
           </div>
 
           {/* Subtitle - Stark contrast */}
-          <p className="text-lg md:text-2xl lg:text-3xl text-primary-foreground/60 font-light tracking-wide mb-8 md:mb-12 max-w-xl border-l-4 border-accent pl-4 md:pl-6">
+          <p className="text-lg md:text-2xl lg:text-3xl text-primary-foreground/90 font-light tracking-wide mb-6 max-w-xl border-l-4 border-accent pl-4 md:pl-6">
             {t('hero.subtitle')}
           </p>
+          <div className="mb-8">
+            <h2 className="text-xl md:text-3xl font-black uppercase text-primary-foreground">
+              {isFrench ? 'Appel à films 2027' : '2027 call for films'}
+            </h2>
+            <p className="text-base md:text-xl text-primary-foreground/90 mt-2">
+              {isFrench ? 'Du 1er janvier au 31 mars 2027' : 'From January 1 to March 31, 2027'}
+            </p>
+          </div>
 
           {/* Countdown - Raw style */}
-          <div className="mb-10 md:mb-16">
+          <div className="mb-8 md:mb-10">
             <Countdown targetDate={NEXT_CALL_FOR_FILMS_DATE} />
           </div>
 
