@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/lib/i18n';
 import { Countdown } from './Countdown';
-import poster2027 from '@/assets/editions/2027/affiche-2027.jpg.asset.json';
+import hero2027 from '@/assets/editions/2027/hero-2027.jpg.asset.json';
 
 // Opening of the 2027 call for films: January 1, 2027 at midnight
 const NEXT_CALL_FOR_FILMS_DATE = new Date('2027-01-01T00:00:00');
@@ -15,7 +15,7 @@ export function HeroSection() {
     {/* Current edition poster background */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Background image */}
-        <img src={poster2027.url} alt={isFrench ? 'Affiche PTITCLAP 2027 — 18e édition' : 'PTITCLAP 2027 poster — 18th edition'} className="absolute inset-0 w-full h-full object-cover object-[60%_25%] lg:object-contain lg:object-right" fetchPriority="high" />
+        <img src={hero2027.url} alt={isFrench ? 'Visuel PTITCLAP 2027 — 18e édition' : 'PTITCLAP 2027 visual — 18th edition'} className="absolute inset-0 w-full h-full object-cover object-[38%_center] lg:object-left" />
         {/* Gradient overlays for text readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-primary/10 lg:via-primary/60 lg:to-transparent z-10" />
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent z-10" />
